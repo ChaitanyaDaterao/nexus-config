@@ -1,0 +1,25 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: nexus-app-prod
+  namespace: argocd
+  labels:
+    env: prod
+spec:
+  project: default
+  source:
+    repoURL: git@github.com:ChaitanyaDaterao/nexus-config.git
+    targetRevision: main
+    path: charts/nexus-app
+    helm:
+      valueFiles:
+        - values/prod.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: nexus-prod
+  syncPolicy:
+    automated:
+      prune: false
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

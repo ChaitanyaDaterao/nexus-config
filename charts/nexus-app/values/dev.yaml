@@ -1,0 +1,29 @@
+replicaCount: 1
+
+image:
+  repository: 679241558598.dkr.ecr.us-east-1.amazonaws.com/nexus-app
+  pullPolicy: Always
+  tag: "latest"
+
+service:
+  type: ClusterIP
+  port: 3000
+
+ingress:
+  enabled: true
+  host: dev.nexus-app.local
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 250m
+    memory: 256Mi
+
+autoscaling:
+  enabled: false
+
+env:
+  NODE_ENV: development
+  PORT: "3000"

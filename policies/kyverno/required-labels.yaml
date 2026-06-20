@@ -1,0 +1,26 @@
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: require-labels
+  annotations:
+    policies.kyverno.io/title: Require Labels
+    policies.kyverno.io/severity: medium
+    policies.kyverno.io/description: >-
+      All pods must have app and version labels defined.
+spec:
+  validationFailureAction: Enforce
+  background: true
+  rules:
+    - name: check-required-labels
+      match:
+        any:
+          - resources:
+              kinds:
+                - Pod
+      validate:
+        message: "Pods must have both 'app' and 'version' labels."
+        pattern:
+          metadata:
+            labels:
+              app: "?*"
+              version: "?*"

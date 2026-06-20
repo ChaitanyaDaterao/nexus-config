@@ -1,0 +1,25 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: nexus-app-staging
+  namespace: argocd
+  labels:
+    env: staging
+spec:
+  project: default
+  source:
+    repoURL: git@github.com:ChaitanyaDaterao/nexus-config.git
+    targetRevision: main
+    path: charts/nexus-app
+    helm:
+      valueFiles:
+        - values/staging.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: nexus-staging
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

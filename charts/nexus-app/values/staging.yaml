@@ -1,0 +1,32 @@
+replicaCount: 2
+
+image:
+  repository: 679241558598.dkr.ecr.us-east-1.amazonaws.com/nexus-app
+  pullPolicy: Always
+  tag: "latest"
+
+service:
+  type: ClusterIP
+  port: 3000
+
+ingress:
+  enabled: true
+  host: staging.nexus-app.local
+
+resources:
+  requests:
+    cpu: 200m
+    memory: 256Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 5
+  targetCPUUtilizationPercentage: 70
+
+env:
+  NODE_ENV: staging
+  PORT: "3000"
